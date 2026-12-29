@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101d19" />
+  <title>Student Dashboard | NAVYAROOP</title>
+</head>
+<body>
+  <div class="student-layout">
+
+    <aside class="student-sidebar" id="studentSidebar">
+      <a href="/" class="student-brand">
+        <img id="studentLogo" src="" alt="NAVYAROOP Logo" />
+        <span>NAVYAROOP</span>
+      </a>
+
+      <div class="sidebar-label">LEARNING SPACE</div>
+      <nav class="student-nav">
+        <a href="#overview" class="student-link active" data-section="overview"><span>▦</span> Dashboard</a>
+        <a href="#profile" class="student-link" data-section="profile"><span>♙</span> My Profile</a>
+        <a href="#courses" class="student-link" data-section="courses"><span>▤</span> My Courses</a>
+        <a href="#enrollments" class="student-link" data-section="enrollments"><span>▧</span> My Enrollments</a>
+        <a href="#internships" class="student-link" data-section="internships"><span>▣</span> Internships</a>
+        <a href="#projects" class="student-link" data-section="projects"><span>⌘</span> My Projects</a>
+        <a href="#ai-lab" class="student-link" data-section="ai-lab"><span>✳</span> E-Waste AI Lab</a>
+        <a href="#certificates" class="student-link" data-section="certificates"><span>♧</span> Certificates</a>
+
+        <div class="sidebar-label sidebar-gap">MY ACTIVITY</div>
+        <a href="#history" class="student-link" data-section="history"><span>◷</span> Learning History</a>
+        <a href="#notifications" class="student-link" data-section="notifications"><span>♢</span> Notifications <i class="nav-count">3</i></a>
+        <a href="#support" class="student-link" data-section="support"><span>✉</span> Help & Support</a>
+      </nav>
+
+      <div class="student-sidebar-bottom">
+        <a href="#settings" class="student-link" data-section="settings"><span>⚙</span> Account Settings</a>
+        <button class="student-link logout-link" id="studentLogout"><span>↪</span> Logout</button>
+        <div class="sidebar-user">
+          <div class="student-avatar" id="sidebarInitial">S</div>
+          <div class="sidebar-user-info">
+            <strong id="sidebarName">Student Name</strong>
+            <small>Student Account</small>
+          </div>
+          <span class="user-menu">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="student-main">
+      <header class="student-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="studentMenuToggle" aria-label="Toggle menu">☰</button>
+          <div>
+            <div class="breadcrumb">Student Portal / <strong id="currentSection">Dashboard</strong></div>
+            <h1 id="pageTitle">My Dashboard</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="today-date" id="todayDate"></span>
+          <button class="notification-btn" id="notificationShortcut" aria-label="Notifications">♧<i></i></button>
+          <div class="topbar-avatar" id="topbarInitial">S</div>
+        </div>
+      </header>
+
+      <div class="student-content">
+
+        <!-- OVERVIEW -->
+        <section class="student-section active-section" id="section-overview">
+          <div class="student-welcome">
+            <div>
+              <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+              <h2>Welcome back, <span id="welcomeName">Student</span>! <span class="wave">✦</span></h2>
+              <p>Keep learning, keep growing. Your next achievement is waiting for you.</p>
+            </div>
+            <div class="welcome-date" id="welcomeDate"></div>
+          </div>
+
+          <div class="student-stats">
+            <article class="student-stat">
+              <div class="stat-heading"><span>Enrolled Courses</span><i class="stat-icon green">▤</i></div>
+              <h3>04</h3>
+              <small>Courses in your learning list</small>
+            </article>
+            <article class="student-stat">
+              <div class="stat-heading"><span>Completed Courses</span><i class="stat-icon blue">✓</i></div>
+              <h3>02</h3>
+              <small>Successfully completed</small>
+            </article>
+            <article class="student-stat">
+              <div class="stat-heading"><span>Learning Progress</span><i class="stat-icon purple">↗</i></div>
+              <h3>68%</h3>
+              <small>Overall course progress</small>
+            </article>
+            <article class="student-stat">
+              <div class="stat-heading"><span>Certificates</span><i class="stat-icon orange">♧</i></div>
+              <h3>02</h3>
+              <small>Certificates earned</small>
+            </article>
+          </div>
+
+          <div class="student-grid">
+            <article class="student-panel courses-panel">
+              <div class="panel-heading">
+                <div><h3>Continue Learning</h3><p>Pick up where you left off</p></div>
+                <button class="view-link" data-go="courses">View all →</button>
+              </div>
+
+              <div class="learning-course">
+                <div class="course-art art-ai"><span>✳</span><small>AI & ML</small></div>
+                <div class="course-info">
+                  <div class="course-tags"><span>ARTIFICIAL INTELLIGENCE</span><span class="course-active">In Progress</span></div>
+                  <h4>Artificial Intelligence & Machine Learning</h4>
+                  <p>12 of 20 lessons completed</p>
+                  <div class="progress-track"><span style="width:60%"></span></div>
+                  <div class="progress-label"><span>60% completed</span><button data-course="Artificial Intelligence & Machine Learning">Continue →</button></div>
+                </div>
+              </div>
+
+              <div class="learning-course">
+                <div class="course-art art-web"><span>⌘</span><small>WEB DEV</small></div>
+                <div class="course-info">
+                  <div class="course-tags"><span>WEB DEVELOPMENT</span><span class="course-active">In Progress</span></div>
+                  <h4>Full Stack Web Development</h4>
+                  <p>8 of 16 lessons completed</p>
+                  <div class="progress-track"><span style="width:50%"></span></div>
+                  <div class="progress-label"><span>50% completed</span><button data-course="Full Stack Web Development">Continue →</button></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="student-panel profile-summary">
+              <div class="panel-heading"><div><h3>My Profile</h3><p>Your account overview</p></div><button class="view-link" data-go="profile">Edit →</button></div>
+              <div class="profile-summary-user">
+                <div class="profile-large-avatar" id="profileInitial">S</div>
+                <div><h4 id="summaryName">Student Name</h4><p id="summaryEmail">student@example.com</p></div>
+              </div>
+              <div class="profile-detail"><span>Account Type</span><strong>Student</strong></div>
+              <div class="profile-detail"><span>Member Since</span><strong>November 2026</strong></div>
+              <div class="profile-detail"><span>Account Status</span><strong class="verified-status">● Active</strong></div>
+              <button class="outline-full-btn" data-go="profile">View Full Profile</button>
+            </article>
+          </div>
+
+          <div class="student-grid lower-student-grid">
+            <article class="student-panel">
+              <div class="panel-heading"><div><h3>My Recent Activities</h3><p>Your latest learning updates</p></div><button class="view-link" data-go="history">View history →</button></div>
+              <div class="activity-list">
+                <div class="activity-row"><span class="activity-icon green">✓</span><div><strong>Completed Introduction to AI</strong><small>Artificial Intelligence & ML</small></div><time>Today</time></div>
+                <div class="activity-row"><span class="activity-icon blue">▶</span><div><strong>Watched HTML Fundamentals</strong><small>Full Stack Web Development</small></div><time>Yesterday</time></div>
+                <div class="activity-row"><span class="activity-icon orange">♧</span><div><strong>Certificate earned</strong><small>Introduction to Python</small></div><time>2 days ago</time></div>
+              </div>
+            </article>
+
+            <article class="student-panel upcoming-panel">
+              <div class="panel-heading"><div><h3>Upcoming Activities</h3><p>Stay on track</p></div></div>
+              <div class="upcoming-item"><div class="calendar-tile"><strong>22</strong><small>NOV</small></div><div><strong>AI Project Submission</strong><small>Project milestone</small></div></div>
+              <div class="upcoming-item"><div class="calendar-tile calendar-blue"><strong>25</strong><small>NOV</small></div><div><strong>Web Development Assessment</strong><small>Course assessment</small></div></div>
+              <button class="outline-full-btn" data-go="projects">View My Projects</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section class="student-section" id="section-profile">
+          <div class="page-intro"><p class="eyebrow">PERSONAL INFORMATION</p><h2>My Profile</h2><p>View and manage your personal and academic details.</p></div>
+          <div class="student-panel profile-page">
+            <div class="profile-banner">
+              <div class="profile-large-avatar" id="profilePageInitial">S</div>
+              <div><h3 id="profilePageName">Student Name</h3><p id="profilePageEmail">student@example.com</p><span class="profile-role">STUDENT ACCOUNT</span></div>
+            </div>
+            <div class="details-grid">
+              <div><label>Full Name</label><strong id="detailName">Not provided</strong></div>
+              <div><label>Email Address</label><strong id="detailEmail">Not provided</strong></div>
+              <div><label>Mobile Number</label><strong id="detailPhone">Not provided</strong></div>
+              <div><label>College / University</label><strong id="detailCollege">Not provided</strong></div>
+              <div><label>Qualification</label><strong id="detailQualification">Not provided</strong></div>
+              <div><label>Account Role</label><strong>Student</strong></div>
+            </div>
+            <p class="info-note">Profile details will be editable and saved to your account after backend integration.</p>
+          </div>
+        </section>
+
+        <!-- COURSES -->
+        <section class="student-section" id="section-courses">
+          <div class="page-intro"><p class="eyebrow">YOUR EDUCATION</p><h2>My Courses</h2><p>Access your enrolled courses and track your learning progress.</p></div>
+          <div class="course-toolbar">
+            <input id="courseSearch" type="search" placeholder="Search your courses..." />
+            <select id="courseFilter"><option value="all">All Courses</option><option value="progress">In Progress</option><option value="completed">Completed</option></select>
+          </div>
+          <div class="course-list-grid" id="studentCourseList">
+            <article class="student-course-card" data-status="progress" data-search="artificial intelligence machine learning ai">
+              <div class="student-course-art art-ai">✳ <span>AI & ML</span></div>
+              <div class="student-course-body"><span class="course-category">ARTIFICIAL INTELLIGENCE</span><h3>Artificial Intelligence & Machine Learning</h3><p>Learn AI fundamentals, ML algorithms and practical applications.</p><div class="progress-track"><span style="width:60%"></span></div><div class="progress-label"><span>12 / 20 lessons</span><strong>60%</strong></div><button class="course-open-btn" data-course="Artificial Intelligence & Machine Learning">Continue Learning →</button></div>
+            </article>
+            <article class="student-course-card" data-status="progress" data-search="web development full stack html css javascript">
+              <div class="student-course-art art-web">⌘ <span>WEB DEVELOPMENT</span></div>
+              <div class="student-course-body"><span class="course-category">DEVELOPMENT</span><h3>Full Stack Web Development</h3><p>Explore frontend and backend web development technologies.</p><div class="progress-track"><span style="width:50%"></span></div><div class="progress-label"><span>8 / 16 lessons</span><strong>50%</strong></div><button class="course-open-btn" data-course="Full Stack Web Development">Continue Learning →</button></div>
+            </article>
+            <article class="student-course-card" data-status="completed" data-search="python programming">
+              <div class="student-course-art art-python">Py <span>PYTHON</span></div>
+              <div class="student-course-body"><span class="course-category">PROGRAMMING</span><h3>Python Programming Fundamentals</h3><p>Programming concepts, data structures and Python basics.</p><div class="progress-track"><span style="width:100%"></span></div><div class="progress-label"><span>12 / 12 lessons</span><strong>100%</strong></div><button class="course-open-btn completed-btn" data-course="Python Programming Fundamentals">View Course ✓</button></div>
+            </article>
+            <article class="student-course-card" data-status="completed" data-search="cyber security network security">
+              <div class="student-course-art art-security">⌑ <span>CYBER SECURITY</span></div>
+              <div class="student-course-body"><span class="course-category">CYBER SECURITY</span><h3>Cyber Security Fundamentals</h3><p>Understand network security, threats and protection concepts.</p><div class="progress-track"><span style="width:100%"></span></div><div class="progress-label"><span>10 / 10 lessons</span><strong>100%</strong></div><button class="course-open-btn completed-btn" data-course="Cyber Security Fundamentals">View Course ✓</button></div>
+            </article>
+          </div>
+          <p class="empty-message" id="courseEmpty" hidden>No courses match your search.</p>
+        </section>
+
+        <!-- ENROLLMENTS -->
+        <section class="student-section" id="section-enrollments">
+          <div class="page-intro"><p class="eyebrow">REGISTRATION RECORDS</p><h2>My Enrollments</h2><p>Track your course and program enrollment records.</p></div>
+          <div class="student-panel data-panel"><div class="responsive-table"><table><thead><tr><th>PROGRAM</th><th>TYPE</th><th>ENROLLMENT DATE</th><th>STATUS</th></tr></thead><tbody>
+            <tr><td>Artificial Intelligence & ML</td><td>Course</td><td>05 Nov 2026</td><td><span class="table-status active">Active</span></td></tr>
+            <tr><td>Full Stack Web Development</td><td>Course</td><td>08 Nov 2026</td><td><span class="table-status active">Active</span></td></tr>
+            <tr><td>Python Programming</td><td>Course</td><td>01 Oct 2026</td><td><span class="table-status complete">Completed</span></td></tr>
+            <tr><td>Cyber Security Fundamentals</td><td>Course</td><td>15 Sep 2026</td><td><span class="table-status complete">Completed</span></td></tr>
+          </tbody></table></div></div>
+        </section>
+
+        <!-- INTERNSHIPS -->
+        <section class="student-section" id="section-internships">
+          <div class="page-intro"><p class="eyebrow">CAREER DEVELOPMENT</p><h2>My Internships</h2><p>Explore internship opportunities and track your applications.</p></div>
+          <div class="student-stats three-stats">
+            <article class="student-stat"><div class="stat-heading">Applications</div><h3>02</h3><small>Total submitted applications</small></article>
+            <article class="student-stat"><div class="stat-heading">Under Review</div><h3>01</h3><small>Awaiting review</small></article>
+            <article class="student-stat"><div class="stat-heading">Selected</div><h3>01</h3><small>Selection status</small></article>
+          </div>
+          <div class="student-panel data-panel"><div class="responsive-table"><table><thead><tr><th>INTERNSHIP</th><th>APPLICATION DATE</th><th>DURATION</th><th>STATUS</th></tr></thead><tbody>
+            <tr><td>AI & Technology Internship</td><td>12 Nov 2026</td><td>8 Weeks</td><td><span class="table-status active">Selected</span></td></tr>
+            <tr><td>Web Development Internship</td><td>15 Nov 2026</td><td>6 Weeks</td><td><span class="table-status pending">Under Review</span></td></tr>
+          </tbody></table></div></div>
+          <div class="info-note">New internship applications will be available through the Academy after backend integration.</div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="student-section" id="section-projects">
+          <div class="page-intro"><p class="eyebrow">PRACTICAL LEARNING</p><h2>My Projects</h2><p>Manage your project work, milestones and submissions.</p></div>
+          <div class="project-grid">
+            <article class="student-panel project-card"><div class="project-icon">✳</div><span class="table-status active">In Progress</span><h3>AI-Based Waste Classification</h3><p>Image-based classification and identification of waste categories.</p><div class="project-meta"><span>Progress</span><strong>65%</strong></div><div class="progress-track"><span style="width:65%"></span></div><small>Next milestone: Model evaluation</small></article>
+            <article class="student-panel project-card"><div class="project-icon blue-project">⌘</div><span class="table-status pending">Under Review</span><h3>Responsive Web Application</h3><p>Develop a responsive website with interactive components.</p><div class="project-meta"><span>Progress</span><strong>90%</strong></div><div class="progress-track"><span style="width:90%"></span></div><small>Next milestone: Final review</small></article>
+          </div>
+          <div class="info-note">Project submissions, mentor feedback and downloadable reports will be enabled through the backend.</div>
+        </section>
+
+        <!-- AI LAB -->
+        <section class="student-section" id="section-ai-lab">
+          <div class="page-intro"><p class="eyebrow">ARTIFICIAL INTELLIGENCE</p><h2>E-Waste AI Lab</h2><p>Access the NAVYAROOP AI-powered e-waste research and classification workspace.</p></div>
+          <div class="ai-lab-banner"><div><span class="ai-chip">AI RESEARCH WORKSPACE</span><h2>Smart E-Waste Identification</h2><p>Upload waste images, identify e-waste categories and explore AI-assisted segregation.</p><button id="openAiLab">Open AI Classification Lab →</button></div><div class="ai-graphic">✳</div></div>
+          <div class="student-stats three-stats"><article class="student-stat"><div class="stat-heading">Total Predictions</div><h3>12</h3><small>Sample activity count</small></article><article class="student-stat"><div class="stat-heading">Images Analysed</div><h3>12</h3><small>Sample image count</small></article><article class="student-stat"><div class="stat-heading">Research Status</div><h3 class="status-text">Active</h3><small>Research workspace</small></article></div>
+          <div class="student-panel"><h3>Recent AI Activity</h3><p class="muted-text">Your prediction history will appear here after the Python AI model is integrated.</p></div>
+        </section>
+
+        <!-- CERTIFICATES -->
+        <section class="student-section" id="section-certificates">
+          <div class="page-intro"><p class="eyebrow">YOUR ACHIEVEMENTS</p><h2>My Certificates</h2><p>Celebrate your learning milestones and completed programs.</p></div>
+          <div class="certificate-grid">
+            <article class="certificate-card"><div class="certificate-art"><span>✧</span><strong>NAVYAROOP</strong><small>CERTIFICATE OF COMPLETION</small></div><h3>Python Programming Fundamentals</h3><p>Completed successfully</p><span class="table-status complete">Earned</span><button class="certificate-download" data-certificate="Python Programming Fundamentals">Download Certificate</button></article>
+            <article class="certificate-card"><div class="certificate-art certificate-blue"><span>✧</span><strong>NAVYAROOP</strong><small>CERTIFICATE OF COMPLETION</small></div><h3>Cyber Security Fundamentals</h3><p>Completed successfully</p><span class="table-status complete">Earned</span><button class="certificate-download" data-certificate="Cyber Security Fundamentals">Download Certificate</button></article>
+          </div>
+          <div class="info-note">These are sample certificate records. Official certificate generation and verification will be connected to the backend.</div>
+        </section>
+
+        <!-- HISTORY -->
+        <section class="student-section" id="section-history">
+          <div class="page-intro"><p class="eyebrow">YOUR PROGRESS</p><h2>Learning History</h2><p>Review your recent learning activities.</p></div>
+          <div class="student-panel activity-history">
+            <div class="activity-row"><span class="activity-icon green">✓</span><div><strong>Introduction to AI completed</strong><small>Artificial Intelligence & ML</small></div><time>19 Nov 2026</time></div>
+            <div class="activity-row"><span class="activity-icon blue">▶</span><div><strong>HTML Fundamentals lesson viewed</strong><small>Full Stack Web Development</small></div><time>18 Nov 2026</time></div>
+            <div class="activity-row"><span class="activity-icon orange">♧</span><div><strong>Python certificate earned</strong><small>Python Programming Fundamentals</small></div><time>17 Nov 2026</time></div>
+            <div class="activity-row"><span class="activity-icon purple">✳</span><div><strong>AI project milestone updated</strong><small>AI-Based Waste Classification</small></div><time>16 Nov 2026</time></div>
+          </div>
+        </section>
+
+        <!-- NOTIFICATIONS -->
+        <section class="student-section" id="section-notifications">
+          <div class="page-intro"><p class="eyebrow">STAY UPDATED</p><h2>Notifications</h2><p>Important updates and announcements related to your account.</p></div>
+          <div class="student-panel notification-list">
+            <article class="notification-item unread"><span class="activity-icon green">✓</span><div><strong>Welcome to NAVYAROOP Academy</strong><p>Your student learning space is ready.</p><small>Today</small></div></article>
+            <article class="notification-item unread"><span class="activity-icon blue">▤</span><div><strong>Course progress update</strong><p>Continue your AI & ML course to complete the next module.</p><small>Yesterday</small></div></article>
+            <article class="notification-item unread"><span class="activity-icon orange">✉</span><div><strong>Internship application received</strong><p>Your Web Development Internship application is under review.</p><small>2 days ago</small></div></article>
+          </div>
+          <button class="secondary-button" id="markNotifications">Mark all as read</button>
+        </section>
+
+        <!-- SUPPORT -->
+        <section class="student-section" id="section-support">
+          <div class="page-intro"><p class="eyebrow">WE ARE HERE TO HELP</p><h2>Help & Support</h2><p>Contact the NAVYAROOP team for assistance.</p></div>
+          <div class="student-panel support-panel"><h3>Send us a message</h3><form id="supportForm"><label for="supportSubject">Subject</label><input id="supportSubject" required placeholder="Enter your query subject"/><label for="supportMessage">Message</label><textarea id="supportMessage" required rows="5" placeholder="Describe how we can help you..."></textarea><button class="primary-action" type="submit">Submit Query →</button></form><p id="supportFeedback" class="form-feedback" role="status"></p><p class="muted-text">Message submission will be connected to the support API in the backend phase.</p></div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="student-section" id="section-settings">
+          <div class="page-intro"><p class="eyebrow">ACCOUNT PREFERENCES</p><h2>Account Settings</h2><p>Manage your account preferences.</p></div>
+          <div class="student-panel settings-panel">
+            <div class="setting-row"><div><strong>Account information</strong><small>View your profile details</small></div><button data-go="profile">View Profile →</button></div>
+            <div class="setting-row"><div><strong>Password & Security</strong><small>Change password and manage security</small></div><span>Backend required</span></div>
+            <div class="setting-row"><div><strong>Email Notifications</strong><small>Manage email notification preferences</small></div><span>Coming soon</span></div>
+            <div class="setting-row"><div><strong>Privacy</strong><small>Account and data preferences</small></div><span>Coming soon</span></div>
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="student-footer">
+        <span>© <span id="studentYear"></span> NAVYAROOP. All rights reserved.</span>
+        <span>Student Learning Portal <i></i> Learn • Build • Grow</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="student-backdrop" id="studentBackdrop"></div>
+  <div class="student-toast" id="studentToast" role="status"></div>
+
+  <script type="module" src="/src/student-dashboard.ts"></script>
+</body>
+</html>

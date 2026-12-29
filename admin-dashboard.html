@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1720" />
+  <title>Admin Dashboard | NAVYAROOP</title>
+</head>
+<body>
+  <div class="admin-layout">
+
+    <aside class="admin-sidebar" id="adminSidebar">
+      <a href="/" class="admin-brand">
+        <img id="adminLogo" src="" alt="NAVYAROOP Logo" />
+        <span>NAVYAROOP</span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+
+      <nav class="sidebar-nav">
+        <a href="#overview" class="side-link active" data-section="overview">
+          <span>▦</span> Overview
+        </a>
+        <a href="#students" class="side-link" data-section="students">
+          <span>♙</span> Students
+        </a>
+        <a href="#courses" class="side-link" data-section="courses">
+          <span>▤</span> Courses
+        </a>
+        <a href="#internships" class="side-link" data-section="internships">
+          <span>▣</span> Internships
+        </a>
+        <a href="#projects" class="side-link" data-section="projects">
+          <span>⌘</span> Projects
+        </a>
+        <a href="#ai-lab" class="side-link" data-section="ai-lab">
+          <span>✳</span> E-Waste AI Lab
+        </a>
+
+        <div class="sidebar-label sidebar-label-spaced">MANAGEMENT</div>
+
+        <a href="#enrollments" class="side-link" data-section="enrollments">
+          <span>▧</span> Enrollments
+        </a>
+        <a href="#enquiries" class="side-link" data-section="enquiries">
+          <span>✉</span> Enquiries
+        </a>
+        <a href="#content" class="side-link" data-section="content">
+          <span>▣</span> Website Content
+        </a>
+        <a href="#reports" class="side-link" data-section="reports">
+          <span>▥</span> Reports & Analytics
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="#settings" class="side-link" data-section="settings">
+          <span>⚙</span> Settings
+        </a>
+        <button class="side-link logout-link" id="logoutBtn">
+          <span>↪</span> Logout
+        </button>
+
+        <div class="sidebar-profile">
+          <div class="profile-avatar">A</div>
+          <div>
+            <strong>Administrator</strong>
+            <small>Super Admin</small>
+          </div>
+          <span class="profile-menu">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+          <div>
+            <div class="breadcrumb">Workspace / <strong id="currentPage">Overview</strong></div>
+            <h1 id="pageHeading">Dashboard Overview</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="topbar-date" id="currentDate"></div>
+          <button class="icon-button notification-button" aria-label="Notifications">
+            ♧ <i></i>
+          </button>
+          <div class="topbar-avatar">A</div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+
+        <section class="dashboard-section active-section" id="section-overview">
+          <div class="welcome-row">
+            <div>
+              <p class="section-eyebrow">ADMINISTRATION CENTER</p>
+              <h2>Welcome back, Admin <span>✦</span></h2>
+              <p class="welcome-description">
+                Here's what's happening across your NAVYAROOP platform today.
+              </p>
+            </div>
+            <button class="primary-button" id="exportReportBtn">↓ Export Report</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top">
+                <span>Total Students</span>
+                <div class="stat-icon green">♙</div>
+              </div>
+              <h3>1,248</h3>
+              <div class="stat-bottom"><span class="positive">↗ 12.8%</span> <span>vs last month</span></div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top">
+                <span>Active Courses</span>
+                <div class="stat-icon blue">▤</div>
+              </div>
+              <h3>18</h3>
+              <div class="stat-bottom"><span class="positive">↗ 4.2%</span> <span>vs last month</span></div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top">
+                <span>Enrollments</span>
+                <div class="stat-icon purple">▧</div>
+              </div>
+              <h3>864</h3>
+              <div class="stat-bottom"><span class="positive">↗ 8.6%</span> <span>vs last month</span></div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top">
+                <span>New Enquiries</span>
+                <div class="stat-icon orange">✉</div>
+              </div>
+              <h3>36</h3>
+              <div class="stat-bottom"><span class="positive">↗ 5.1%</span> <span>vs last month</span></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel activity-panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Platform Activity</h3>
+                  <p>Student registrations over the last 7 months</p>
+                </div>
+                <select id="activityPeriod" class="period-select">
+                  <option value="7">Last 7 months</option>
+                  <option value="4">Last 4 months</option>
+                </select>
+              </div>
+
+              <div class="chart-summary">
+                <strong>1,248</strong>
+                <span class="positive">↗ 12.8%</span>
+                <small>Total registrations</small>
+              </div>
+
+              <div class="bar-chart" id="activityChart">
+                <div class="chart-column"><div class="bar" style="height:42%"></div><span>May</span></div>
+                <div class="chart-column"><div class="bar" style="height:58%"></div><span>Jun</span></div>
+                <div class="chart-column"><div class="bar" style="height:48%"></div><span>Jul</span></div>
+                <div class="chart-column"><div class="bar" style="height:72%"></div><span>Aug</span></div>
+                <div class="chart-column"><div class="bar" style="height:64%"></div><span>Sep</span></div>
+                <div class="chart-column"><div class="bar" style="height:86%"></div><span>Oct</span></div>
+                <div class="chart-column"><div class="bar bar-current" style="height:100%"></div><span>Nov</span></div>
+              </div>
+            </article>
+
+            <article class="panel distribution-panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Course Distribution</h3>
+                  <p>Enrollment by category</p>
+                </div>
+                <span class="panel-menu">•••</span>
+              </div>
+
+              <div class="distribution-total">
+                <strong>864</strong>
+                <span>Total Enrollments</span>
+              </div>
+
+              <div class="distribution-list">
+                <div class="distribution-item">
+                  <span><i class="legend-dot dot-green"></i> AI & Machine Learning</span>
+                  <strong>38%</strong>
+                </div>
+                <div class="distribution-item">
+                  <span><i class="legend-dot dot-blue"></i> Web Development</span>
+                  <strong>27%</strong>
+                </div>
+                <div class="distribution-item">
+                  <span><i class="legend-dot dot-purple"></i> Cyber Security</span>
+                  <strong>21%</strong>
+                </div>
+                <div class="distribution-item">
+                  <span><i class="legend-dot dot-orange"></i> Other Programs</span>
+                  <strong>14%</strong>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid lower-grid">
+            <article class="panel table-panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Recent Student Registrations</h3>
+                  <p>Latest students joining NAVYAROOP</p>
+                </div>
+                <button class="text-button" data-go="students">View all →</button>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>STUDENT</th>
+                      <th>COURSE</th>
+                      <th>DATE</th>
+                      <th>STATUS</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><div class="table-user"><span class="user-avatar avatar-one">RS</span><span><strong>Rahul Sharma</strong><small>rahul@example.com</small></span></div></td>
+                      <td>AI & ML</td><td>19 Nov 2026</td><td><span class="status-badge status-active">Active</span></td>
+                    </tr>
+                    <tr>
+                      <td><div class="table-user"><span class="user-avatar avatar-two">PS</span><span><strong>Priya Singh</strong><small>priya@example.com</small></span></div></td>
+                      <td>Web Development</td><td>18 Nov 2026</td><td><span class="status-badge status-active">Active</span></td>
+                    </tr>
+                    <tr>
+                      <td><div class="table-user"><span class="user-avatar avatar-three">AK</span><span><strong>Aman Kumar</strong><small>aman@example.com</small></span></div></td>
+                      <td>Cyber Security</td><td>17 Nov 2026</td><td><span class="status-badge status-pending">Pending</span></td>
+                    </tr>
+                    <tr>
+                      <td><div class="table-user"><span class="user-avatar avatar-four">ND</span><span><strong>Neha Dubey</strong><small>neha@example.com</small></span></div></td>
+                      <td>AI Internship</td><td>16 Nov 2026</td><td><span class="status-badge status-active">Active</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel quick-panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Quick Actions</h3>
+                  <p>Frequently used tools</p>
+                </div>
+              </div>
+
+              <button class="quick-action" data-go="courses">
+                <span class="quick-icon green">＋</span>
+                <span><strong>Add New Course</strong><small>Create a learning program</small></span>
+                <b>→</b>
+              </button>
+              <button class="quick-action" data-go="students">
+                <span class="quick-icon blue">♙</span>
+                <span><strong>Manage Students</strong><small>View student accounts</small></span>
+                <b>→</b>
+              </button>
+              <button class="quick-action" data-go="enquiries">
+                <span class="quick-icon orange">✉</span>
+                <span><strong>View Enquiries</strong><small>Respond to messages</small></span>
+                <b>→</b>
+              </button>
+              <button class="quick-action" data-go="reports">
+                <span class="quick-icon purple">▥</span>
+                <span><strong>View Analytics</strong><small>Explore platform reports</small></span>
+                <b>→</b>
+              </button>
+            </article>
+          </div>
+        </section>
+
+        <section class="dashboard-section placeholder-section" id="section-students">
+          <div class="placeholder-card"><span>♙</span><h2>Student Management</h2><p>Manage registered students, profiles and account status from here.</p><div class="placeholder-note">Student management API will be connected in the backend phase.</div></div>
+        </section>
+
+        <section class="dashboard-section placeholder-section" id="section-courses">
+          <div class="placeholder-card"><span>▤</span><h2>Course Management</h2><p>Create, update and manage courses offered by NAVYAROOP Academy.</p><div class="placeholder-note">Course management API will be connected in the backend phase.</div></div>
+        </section>
+
+        <section class="dashboard-section placeholder-section" id="section-internships">
+          <div class="placeholder-card"><span>▣</span><h2>Internship Management</h2><p>Manage internship programs and student applications.</p><div class="placeholder-note">Internship management API will be connected in the backend phase.</div></div>
+        </section>
+
+        <section class="dashboard-section placeholder-section" id="section-projects">
+          <div class="placeholder-card"><span>⌘</span><h2>Project Management</h2><p>Manage projects, submissions and project resources.</p><div class="placeholder-note">Project management API will be connected in the backend phase.</div></div>
+        </section>
+
+        <section class="dashboard-section placeholder-section" id="section-ai-lab">
+          <div class="placeholder-card"><span>✳</span><h2>E-Waste AI Lab</h2><p>Monitor AI predictions, uploaded images and model activity.</p><div class="placeholder-note">Python AI service integration will be added later.</div></div>
+        </section>
+
+        <section class="dashboard-section placeholder-section" id="section-enrollments">
+          <div class="placeholder-card"><span>▧</span><h2>Enrollment Management</h2><p>Review and manage course and internship enrollments.</p><div class="placeholder-note">Enrollment management API will be connected in the backend phase.</div></div>
+        </section>
+
+        <section class="dashboard-section placeholder-section" id="section-enquiries">
+          <div class="placeholder-card"><span>✉</span><h2>Contact Enquiries</h2><p>Review messages and respond to website enquiries.</p><div class="placeholder-note">Contact management API will be connected in the backend phase.</div></div>
+        </section>
+
+        <section class="dashboard-section placeholder-section" id="section-content">
+          <div class="placeholder-card"><span>▣</span><h2>Website Content</h2><p>Manage website sections, announcements and public content.</p><div class="placeholder-note">Content management API will be connected in the backend phase.</div></div>
+        </section>
+
+        <section class="dashboard-section placeholder-section" id="section-reports">
+          <div class="placeholder-card"><span>▥</span><h2>Reports & Analytics</h2><p>Review registrations, course performance and platform activity.</p><div class="placeholder-note">Live analytics will be connected to the database later.</div></div>
+        </section>
+
+        <section class="dashboard-section placeholder-section" id="section-settings">
+          <div class="placeholder-card"><span>⚙</span><h2>Settings</h2><p>Manage admin preferences and dashboard settings.</p><div class="placeholder-note">Settings will be connected in the backend phase.</div></div>
+        </section>
+
+      </div>
+
+      <footer class="admin-footer">
+        <span>© <span id="footerYear"></span> NAVYAROOP. All rights reserved.</span>
+        <span>Admin Workspace <i></i> Secure Area</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <script type="module" src="/src/admin-dashboard.ts"></script>
+</body>
+</html>
